@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Download ECB — Exam Cover Browser</title>
+<meta name="description" content="Download the Exam Cover Browser (ECB) — a secure, locked-down browser for online exams. Choose your edition and system." />
+<style>
+  :root {
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
+    --text:#e7ebf2; --muted:#9aa4b2; --accent:#3b82f6; --accent-d:#1d4ed8;
+    --ok:#22c55e; --warn:#f59e0b; --radius:14px;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body {
+    background:var(--bg); color:var(--text);
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+
+  header { text-align:center; padding:28px 0 8px; }
+  .logo {
+    width:64px;height:64px;border-radius:16px;margin:0 auto 14px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-d));
+    display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff;
+    box-shadow:0 6px 24px rgba(59,130,246,.35);
+  }
+  h1 { font-size:30px; margin:0 0 6px; letter-spacing:-.5px; }
+  .sub { color:var(--muted); font-size:16px; margin:0; }
+
+  .notice {
+    margin:24px 0 8px; padding:12px 16px; border-radius:12px;
+    background:#2a2410; border:1px solid #5b4708; color:#fde68a; font-size:13.5px;
+  }
+
+  .step-label { display:flex; align-items:center; gap:10px; margin:34px 0 14px; }
+  .step-num {
+    width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
+    font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  }
+  .step-label h2 { font-size:18px; margin:0; }
+
+  /* Variant cards */
+  .variants { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media (max-width:640px){ .variants { grid-template-columns:1fr; } }
+  .variant {
+    text-align:left; cursor:pointer; background:var(--panel); border:1.5px solid var(--line);
+    border-radius:var(--radius); padding:16px; transition:border-color .12s, background .12s, transform .05s;
+  }
+  .variant:hover { border-color:#3a4557; }
+  .variant.active { border-color:var(--accent); background:var(--panel2); box-shadow:0 0 0 3px rgba(59,130,246,.18); }
+  .variant .vname { font-weight:700; font-size:16px; display:flex; align-items:center; gap:8px; }
+  .variant .vtag { font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:20px; padding:1px 8px; }
+  .variant .vdesc { color:var(--muted); font-size:13px; margin-top:8px; }
+
+  /* Download area */
+  .dl { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+  .dl-os { color:var(--muted); font-size:13px; margin:0 0 14px; }
+  .dl-os b { color:var(--text); }
+  .btn {
+    display:inline-flex; align-items:center; gap:10px; justify-content:center;
+    background:var(--accent); color:#fff; font-weight:700; font-size:15.5px;
+    border:none; border-radius:12px; padding:14px 22px; cursor:pointer; width:100%;
+    transition:background .12s, transform .05s;
+  }
+  .btn:hover { background:var(--accent-d); text-decoration:none; }
+  .btn:active { transform:translateY(1px); }
+  .btn[aria-disabled="true"] { background:#333a46; color:#8b95a4; cursor:not-allowed; pointer-events:none; }
+  .btn .sz { font-weight:500; opacity:.8; font-size:13px; }
+  .alts { margin-top:14px; display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13.5px; }
+  .alts .soon { color:var(--muted); }
+  .alts .soon::after { content:" · coming soon"; color:#6b7280; font-size:12px; }
+
+  /* Instructions */
+  .tabs { display:flex; gap:6px; margin:0 0 14px; flex-wrap:wrap; }
+  .tab { padding:7px 14px; border-radius:9px; border:1px solid var(--line); background:var(--panel); color:var(--muted); cursor:pointer; font-size:13.5px; }
+  .tab.active { background:var(--panel2); color:var(--text); border-color:#3a4557; }
+  .instr { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+  .instr ol { margin:0; padding-left:20px; }
+  .instr li { margin:7px 0; }
+  .instr .hint { color:var(--muted); font-size:13px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
+  .hide { display:none; }
+
+  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:40px; padding-top:20px; border-top:1px solid var(--line); }
+  .rel { color:var(--muted); font-size:13px; text-align:center; margin-top:10px; }
+  kbd { background:#0b0d11; border:1px solid var(--line); border-radius:5px; padding:1px 6px; font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">ECB</div>
+    <h1>Exam Cover Browser</h1>
+    <p class="sub">A secure, locked-down browser for online exams.</p>
+  </header>
+
+  <div class="notice" id="preview-notice">
+    ⚠️ <b>Preview build.</b> The current downloads are an unsigned test release for macOS only.
+    Windows &amp; Linux and signed installers are on the way. Not for live high-stakes exams yet.
+  </div>
+
+  <!-- STEP 1 — choose edition -->
+  <div class="step-label"><span class="step-num">1</span><h2>Choose your edition</h2></div>
+  <div class="variants" id="variants">
+    <div class="variant active" data-variant="pro">
+      <div class="vname">ECB Pro <span class="vtag">full</span></div>
+      <div class="vdesc">Everything: coding compilers, speech &amp; writing analysis, and full proctoring. For technical + language exams.</div>
+    </div>
+    <div class="variant" data-variant="voice">
+      <div class="vname">ECB Voice <span class="vtag">speech</span></div>
+      <div class="vdesc">Speech &amp; writing analysis plus full proctoring — no code compilers. For spoken/English exams.</div>
+    </div>
+    <div class="variant" data-variant="lite">
+      <div class="vname">ECB Lite <span class="vtag">light</span></div>
+      <div class="vdesc">Proctoring &amp; lockdown only — smallest download. For MCQ / standard proctored exams.</div>
+    </div>
+  </div>
+
+  <!-- STEP 2 — download -->
+  <div class="step-label"><span class="step-num">2</span><h2>Download for your computer</h2></div>
+  <div class="dl">
+    <p class="dl-os" id="os-line">Detecting your system…</p>
+    <a class="btn" id="primary-btn" href="#"><span id="primary-label">Download</span> <span class="sz" id="primary-size"></span></a>
+    <div class="alts" id="alts"></div>
+  </div>
+
+  <!-- STEP 3 — install -->
+  <div class="step-label"><span class="step-num">3</span><h2>Install it</h2></div>
+  <div class="tabs" id="tabs">
+    <div class="tab" data-os="mac">macOS</div>
+    <div class="tab" data-os="win">Windows</div>
+    <div class="tab" data-os="linux">Linux</div>
+  </div>
+
+  <div class="instr" data-instr="mac">
+    <ol>
+      <li>Open the downloaded <b>.dmg</b> file.</li>
+      <li>Drag <b>ECB</b> into the <b>Applications</b> folder.</li>
+      <li>Open <b>Applications</b>, then <b>right-click ECB → Open</b>, and click <b>Open</b> again.</li>
+      <li>Allow <b>Camera</b> and <b>Microphone</b> if prompted — they're needed for proctoring.</li>
+    </ol>
+    <div class="hint">The extra "right-click → Open" is only needed for this preview build. Signed releases will open with a normal double-click.</div>
+  </div>
+
+  <div class="instr hide" data-instr="win">
+    <ol>
+      <li>Run the downloaded <b>Setup .exe</b>.</li>
+      <li>If Windows shows "Windows protected your PC", click <b>More info → Run anyway</b>.</li>
+      <li>Follow the installer, then launch <b>ECB</b> from the Start Menu or desktop shortcut.</li>
+      <li>Allow <b>Camera</b> and <b>Microphone</b> when prompted.</li>
+    </ol>
+    <div class="hint">Windows installers are coming soon — this section is a preview of the steps.</div>
+  </div>
+
+  <div class="instr hide" data-instr="linux">
+    <ol>
+      <li>Download the <b>.AppImage</b> file.</li>
+      <li>Make it executable: right-click → Properties → Permissions → "Allow executing", or run <kbd>chmod +x ECB-*.AppImage</kbd>.</li>
+      <li>Double-click it (or run it from a terminal) to launch.</li>
+      <li>Allow <b>Camera</b> and <b>Microphone</b> when prompted.</li>
+    </ol>
+    <div class="hint">Linux builds are coming soon — this section is a preview of the steps.</div>
+  </div>
+
+  <p class="rel" id="rel-line"></p>
+
+  <footer>
+    Having trouble? Contact your exam administrator or
+    <a href="mailto:support@fresherbot.com">support@fresherbot.com</a>.<br />
+    <a href="https://github.com/voilacode/ecb-releases/releases">All versions &amp; release notes →</a>
+  </footer>
+
+</div>
+
+<script>
+  // ── Release config — bump VERSION each release (the release script can
+  //    rewrite this line automatically). No API calls, so no rate limits. ──
+  var VERSION = "1.0.0";
+  var BASE = "https://github.com/voilacode/ecb-releases/releases/download/v" + VERSION;
+
+  // Which platforms actually have assets. Flip to true once built + uploaded.
+  var AVAIL = { macArm:true, macX64:true, win:false, linux:false };
+
+  // Human sizes are optional; shown when known.
+  var SIZES = {
+    pro:   { macArm:"~1.1 GB", macX64:"~1.1 GB" },
+    voice: { macArm:"~300 MB", macX64:"~316 MB" },
+    lite:  { macArm:"~134 MB", macX64:"~140 MB" }
+  };
+
+  function url(variant, arch, ext){ return BASE + "/ECB-" + variant + "-" + VERSION + "-" + arch + "." + ext; }
+
+  // asset descriptors per OS target
+  function targets(variant){
+    return {
+      macArm: { label:"Download for Mac (Apple Silicon)", href:url(variant,"arm64","dmg"), size:(SIZES[variant]||{}).macArm, ok:AVAIL.macArm, os:"mac" },
+      macX64: { label:"Download for Mac (Intel)",         href:url(variant,"x64","dmg"),   size:(SIZES[variant]||{}).macX64, ok:AVAIL.macX64, os:"mac" },
+      win:    { label:"Download for Windows",             href:url(variant,"x64","exe"),   size:null, ok:AVAIL.win, os:"win" },
+      linux:  { label:"Download for Linux (AppImage)",    href:url(variant,"x86_64","AppImage"), size:null, ok:AVAIL.linux, os:"linux" }
+    };
+  }
+
+  // Detect OS + mac arch (best-effort).
+  function detect(){
+    var p = (navigator.platform||"") + " " + (navigator.userAgent||"");
+    if (/Win/i.test(p)) return "win";
+    if (/Linux/i.test(p) && !/Android/i.test(p)) return "linux";
+    if (/Mac/i.test(p)) {
+      // Apple Silicon can't be read directly; default to Apple Silicon (most new Macs),
+      // and always expose the Intel option in the alternates list.
+      return "macArm";
+    }
+    return "macArm";
+  }
+
+  var state = { variant:"pro", primaryKey:detect() };
+
+  function render(){
+    var t = targets(state.variant);
+    var primary = t[state.primaryKey] && t[state.primaryKey].ok ? t[state.primaryKey]
+                : (t.macArm.ok ? t.macArm : t.macX64);
+    var pk = (primary===t.macArm)?"macArm":(primary===t.macX64)?"macX64":(primary===t.win)?"win":"linux";
+
+    document.getElementById("os-line").innerHTML =
+      "Recommended for you: <b>" + primary.label.replace("Download for ","") + "</b>";
+
+    var btn = document.getElementById("primary-btn");
+    btn.href = primary.href;
+    document.getElementById("primary-label").textContent = primary.label;
+    document.getElementById("primary-size").textContent = primary.size ? "· " + primary.size : "";
+
+    // alternates = everything except the primary
+    var order = ["macArm","macX64","win","linux"];
+    var html = "";
+    order.forEach(function(k){
+      if (k===pk) return;
+      var a = t[k];
+      if (a.ok) html += '<a href="'+a.href+'">'+a.label+'</a>';
+      else html += '<span class="soon">'+a.label.replace("Download for ","")+'</span>';
+    });
+    document.getElementById("alts").innerHTML = html;
+
+    document.getElementById("rel-line").textContent = "Current version: v" + VERSION;
+
+    // Auto-open the install tab matching the primary OS
+    showInstr(primary.os);
+  }
+
+  // Variant selection
+  document.querySelectorAll(".variant").forEach(function(el){
+    el.addEventListener("click", function(){
+      document.querySelectorAll(".variant").forEach(function(v){ v.classList.remove("active"); });
+      el.classList.add("active");
+      state.variant = el.getAttribute("data-variant");
+      render();
+    });
+  });
+
+  // Install tabs
+  function showInstr(os){
+    document.querySelectorAll(".tab").forEach(function(tb){ tb.classList.toggle("active", tb.getAttribute("data-os")===os); });
+    document.querySelectorAll("[data-instr]").forEach(function(bx){ bx.classList.toggle("hide", bx.getAttribute("data-instr")!==os); });
+  }
+  document.querySelectorAll(".tab").forEach(function(tb){
+    tb.addEventListener("click", function(){ showInstr(tb.getAttribute("data-os")); });
+  });
+
+  render();
+</script>
+</body>
+</html>
