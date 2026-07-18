@@ -216,10 +216,24 @@
     return "macArm";
   }
 
-  // Default to Windows (most exam-takers). Mac/Linux appear as smaller
-  // alternates below. detect() is still available if we want to switch back
-  // to OS auto-detection later.
-  var state = { variant:"pro", primaryKey:"win" };
+  // URL overrides let you deep-link a specific OS / edition, e.g.
+  //   ?os=windows   ?os=mac   ?os=linux
+  //   ?edition=pro  ?edition=voice  ?edition=lite   (alias: ?variant=)
+  //   combine: ?os=mac&edition=lite
+  function qp(name){ try { return new URLSearchParams(location.search).get(name); } catch(e){ return null; } }
+  function osToKey(v){
+    v = (v||"").toLowerCase();
+    if (/^win/.test(v)) return "win";
+    if (/^(mac|osx|apple|darwin)/.test(v)) return "macArm";   // Apple Silicon default; Intel is in alternates
+    if (/^lin/.test(v)) return "linux";
+    return null;
+  }
+  var osParam = osToKey(qp("os"));
+  var edParam = (function(){ var e=(qp("edition")||qp("variant")||"").toLowerCase(); return ["pro","voice","lite"].indexOf(e)>=0 ? e : null; })();
+
+  // Default to Windows (most exam-takers); ?os= / ?edition= override. Mac/Linux
+  // appear as smaller alternates below.
+  var state = { variant: edParam || "pro", primaryKey: osParam || "win" };
 
   function render(){
     var t = targets(state.variant);
@@ -269,6 +283,11 @@
   }
   document.querySelectorAll(".tab").forEach(function(tb){
     tb.addEventListener("click", function(){ showInstr(tb.getAttribute("data-os")); });
+  });
+
+  // Reflect any ?edition= override in the highlighted card.
+  document.querySelectorAll(".variant").forEach(function(v){
+    v.classList.toggle("active", v.getAttribute("data-variant") === state.variant);
   });
 
   render();
