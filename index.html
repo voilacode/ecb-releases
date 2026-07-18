@@ -55,6 +55,7 @@
   .variant.active { border-color:var(--accent); background:var(--panel2); box-shadow:0 0 0 3px rgba(59,130,246,.18); }
   .variant .vname { font-weight:700; font-size:16px; display:flex; align-items:center; gap:8px; }
   .variant .vtag { font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:20px; padding:1px 8px; }
+  .variant .vtag.rec { color:#bfdbfe; border-color:var(--accent-d); background:rgba(59,130,246,.15); }
   .variant .vdesc { color:var(--muted); font-size:13px; margin-top:8px; }
 
   /* Download area */
@@ -74,6 +75,7 @@
   .alts { margin-top:14px; display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13.5px; }
   .alts .soon { color:var(--muted); }
   .alts .soon::after { content:" · coming soon"; color:#6b7280; font-size:12px; }
+  .help { color:var(--muted); font-size:12.5px; margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line); }
 
   /* Instructions */
   .tabs { display:flex; gap:6px; margin:0 0 14px; flex-wrap:wrap; }
@@ -99,16 +101,11 @@
     <p class="sub">A secure, locked-down browser for online exams.</p>
   </header>
 
-  <div class="notice" id="preview-notice">
-    ⚠️ <b>Preview build.</b> These are unsigned test installers for <b>macOS</b> and <b>Windows</b>.
-    Linux and signed installers are on the way. Not for live high-stakes exams yet.
-  </div>
-
   <!-- STEP 1 — choose edition -->
   <div class="step-label"><span class="step-num">1</span><h2>Choose your edition</h2></div>
   <div class="variants" id="variants">
     <div class="variant active" data-variant="pro">
-      <div class="vname">ECB Pro <span class="vtag">full</span></div>
+      <div class="vname">ECB Pro <span class="vtag rec">★ recommended</span></div>
       <div class="vdesc">Everything: coding compilers, speech &amp; writing analysis, and full proctoring. For technical + language exams.</div>
     </div>
     <div class="variant" data-variant="voice">
@@ -127,6 +124,7 @@
     <p class="dl-os" id="os-line">Detecting your system…</p>
     <a class="btn" id="primary-btn" href="#"><span id="primary-label">Download</span> <span class="sz" id="primary-size"></span></a>
     <div class="alts" id="alts"></div>
+    <p class="help">Trouble with <b>Pro</b>? Try <b>Voice</b>, then <b>Lite</b>. Still stuck? Email <a href="mailto:kt@voilacode.com">kt@voilacode.com</a>.</p>
   </div>
 
   <!-- STEP 3 — install -->
@@ -171,7 +169,7 @@
 
   <footer>
     Having trouble? Contact your exam administrator or
-    <a href="mailto:support@fresherbot.com">support@fresherbot.com</a>.<br />
+    <a href="mailto:kt@voilacode.com">kt@voilacode.com</a>.<br />
     <a href="https://github.com/voilacode/ecb-releases/releases">All versions &amp; release notes →</a>
   </footer>
 
@@ -218,7 +216,10 @@
     return "macArm";
   }
 
-  var state = { variant:"pro", primaryKey:detect() };
+  // Default to Windows (most exam-takers). Mac/Linux appear as smaller
+  // alternates below. detect() is still available if we want to switch back
+  // to OS auto-detection later.
+  var state = { variant:"pro", primaryKey:"win" };
 
   function render(){
     var t = targets(state.variant);
