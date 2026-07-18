@@ -7,9 +7,10 @@
 <meta name="description" content="Download the Exam Cover Browser (ECB) — a secure, locked-down browser for online exams. Choose your edition and system." />
 <style>
   :root {
-    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
-    --text:#e7ebf2; --muted:#9aa4b2; --accent:#3b82f6; --accent-d:#1d4ed8;
-    --ok:#22c55e; --warn:#f59e0b; --radius:14px;
+    --bg:#f5f7fb; --panel:#ffffff; --panel2:#eef2f8; --line:#e2e8f0;
+    --text:#1f2733; --muted:#64707f; --accent:#2563eb; --accent-d:#1d4ed8;
+    --ok:#16a34a; --warn:#b45309; --radius:14px;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.06);
   }
   * { box-sizing:border-box; }
   html,body { margin:0; padding:0; }
@@ -59,7 +60,7 @@
   .variant .vdesc { color:var(--muted); font-size:13px; margin-top:8px; }
 
   /* Download area */
-  .dl { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+  .dl { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); }
   .dl-os { color:var(--muted); font-size:13px; margin:0 0 14px; }
   .dl-os b { color:var(--text); }
   .btn {
@@ -78,18 +79,35 @@
   .help { color:var(--muted); font-size:12.5px; margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line); }
 
   /* Instructions */
-  .tabs { display:flex; gap:6px; margin:0 0 14px; flex-wrap:wrap; }
-  .tab { padding:7px 14px; border-radius:9px; border:1px solid var(--line); background:var(--panel); color:var(--muted); cursor:pointer; font-size:13.5px; }
-  .tab.active { background:var(--panel2); color:var(--text); border-color:#3a4557; }
-  .instr { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+  .tabs { display:inline-flex; gap:4px; margin:0 0 14px; padding:4px; background:var(--panel2); border:1px solid var(--line); border-radius:12px; }
+  .tab { padding:9px 20px; border-radius:9px; border:none; background:transparent; color:var(--muted); cursor:pointer; font-size:14px; font-weight:600; transition:color .12s, background .12s; }
+  .tab:hover { color:var(--text); }
+  .tab.active { background:var(--panel); color:var(--accent); box-shadow:0 1px 3px rgba(16,24,40,.10); }
+  .instr { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); }
   .instr ol { margin:0; padding-left:20px; }
   .instr li { margin:7px 0; }
   .instr .hint { color:var(--muted); font-size:13px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
   .hide { display:none; }
 
+  /* Other editions (secondary) */
+  .others-wrap { margin-top:44px; padding-top:22px; border-top:1px solid var(--line); }
+  .others-title { font-size:15px; margin:0 0 4px; color:var(--muted); font-weight:700; }
+  .others-note { color:var(--muted); font-size:13px; margin:0 0 14px; }
+  .others { display:flex; flex-direction:column; gap:10px; }
+  .other {
+    background:var(--panel); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow);
+    padding:12px 14px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; justify-content:space-between;
+  }
+  .other-name { font-size:14px; }
+  .other-name b { font-weight:700; }
+  .other-name span { color:var(--muted); font-size:12.5px; }
+  .other-links { font-size:13px; color:var(--muted); }
+  .other-links a { margin-left:2px; }
+  .other-links .sep { color:#4b5563; margin:0 4px; }
+
   footer { text-align:center; color:var(--muted); font-size:13px; margin-top:40px; padding-top:20px; border-top:1px solid var(--line); }
   .rel { color:var(--muted); font-size:13px; text-align:center; margin-top:10px; }
-  kbd { background:#0b0d11; border:1px solid var(--line); border-radius:5px; padding:1px 6px; font-size:12px; }
+  kbd { background:var(--panel2); border:1px solid var(--line); border-radius:5px; padding:1px 6px; font-size:12px; color:var(--text); }
 </style>
 </head>
 <body>
@@ -101,25 +119,8 @@
     <p class="sub">A secure, locked-down browser for online exams.</p>
   </header>
 
-  <!-- STEP 1 — choose edition -->
-  <div class="step-label"><span class="step-num">1</span><h2>Choose your edition</h2></div>
-  <div class="variants" id="variants">
-    <div class="variant active" data-variant="pro">
-      <div class="vname">ECB Pro <span class="vtag rec">★ recommended</span></div>
-      <div class="vdesc">Everything: coding compilers, speech &amp; writing analysis, and full proctoring. For technical + language exams.</div>
-    </div>
-    <div class="variant" data-variant="voice">
-      <div class="vname">ECB Voice <span class="vtag">speech</span></div>
-      <div class="vdesc">Speech &amp; writing analysis plus full proctoring — no code compilers. For spoken/English exams.</div>
-    </div>
-    <div class="variant" data-variant="lite">
-      <div class="vname">ECB Lite <span class="vtag">light</span></div>
-      <div class="vdesc">Proctoring &amp; lockdown only — smallest download. For MCQ / standard proctored exams.</div>
-    </div>
-  </div>
-
-  <!-- STEP 2 — download -->
-  <div class="step-label"><span class="step-num">2</span><h2>Download for your computer</h2></div>
+  <!-- STEP 1 — download (ECB Pro by default) -->
+  <div class="step-label"><span class="step-num">1</span><h2>Download <span id="dl-edition">ECB Pro</span></h2></div>
   <div class="dl">
     <p class="dl-os" id="os-line">Detecting your system…</p>
     <a class="btn" id="primary-btn" href="#"><span id="primary-label">Download</span> <span class="sz" id="primary-size"></span></a>
@@ -127,8 +128,8 @@
     <p class="help">Trouble with <b>Pro</b>? Try <b>Voice</b>, then <b>Lite</b>. Still stuck? Email <a href="mailto:kt@voilacode.com">kt@voilacode.com</a>.</p>
   </div>
 
-  <!-- STEP 3 — install -->
-  <div class="step-label"><span class="step-num">3</span><h2>Install it</h2></div>
+  <!-- STEP 2 — install -->
+  <div class="step-label"><span class="step-num">2</span><h2>Install it</h2></div>
   <div class="tabs" id="tabs">
     <div class="tab" data-os="mac">macOS</div>
     <div class="tab" data-os="win">Windows</div>
@@ -165,6 +166,13 @@
     <div class="hint">Linux builds are coming soon — this section is a preview of the steps.</div>
   </div>
 
+  <!-- Other editions — secondary, kept at the bottom to avoid confusion -->
+  <div class="others-wrap">
+    <h3 class="others-title">Other editions</h3>
+    <p class="others-note">Most people should use <b>ECB Pro</b> above. Pick one of these only if your exam specifically asks for it.</p>
+    <div class="others" id="others"></div>
+  </div>
+
   <p class="rel" id="rel-line"></p>
 
   <footer>
@@ -183,6 +191,12 @@
 
   // Which platforms actually have assets. Flip to true once built + uploaded.
   var AVAIL = { macArm:true, macX64:true, win:true, linux:false };
+
+  var EDITIONS = {
+    pro:   { name:"ECB Pro",   desc:"compilers + speech + proctoring" },
+    voice: { name:"ECB Voice", desc:"speech + proctoring (no compilers)" },
+    lite:  { name:"ECB Lite",  desc:"proctoring only (smallest)" }
+  };
 
   // Human sizes are optional; shown when known.
   var SIZES = {
@@ -236,6 +250,8 @@
   var state = { variant: edParam || "pro", primaryKey: osParam || "win" };
 
   function render(){
+    var edEl = document.getElementById("dl-edition");
+    if (edEl) edEl.textContent = EDITIONS[state.variant].name;
     var t = targets(state.variant);
     var primary = t[state.primaryKey] && t[state.primaryKey].ok ? t[state.primaryKey]
                 : (t.macArm.ok ? t.macArm : t.macX64);
@@ -264,17 +280,27 @@
 
     // Auto-open the install tab matching the primary OS
     showInstr(primary.os);
+    renderOthers();
   }
 
-  // Variant selection
-  document.querySelectorAll(".variant").forEach(function(el){
-    el.addEventListener("click", function(){
-      document.querySelectorAll(".variant").forEach(function(v){ v.classList.remove("active"); });
-      el.classList.add("active");
-      state.variant = el.getAttribute("data-variant");
-      render();
+  // Secondary editions (everything except the current primary), listed at the
+  // bottom with per-OS download links.
+  function renderOthers(){
+    var box = document.getElementById("others");
+    if (!box) return;
+    var html = "";
+    ["pro","voice","lite"].forEach(function(v){
+      if (v === state.variant) return;
+      var t = targets(v), links = [];
+      if (t.win.ok)    links.push('<a href="'+t.win.href+'">Windows</a>');
+      if (t.macArm.ok) links.push('<a href="'+t.macArm.href+'">Mac (Apple Silicon)</a>');
+      if (t.macX64.ok) links.push('<a href="'+t.macX64.href+'">Mac (Intel)</a>');
+      if (t.linux.ok)  links.push('<a href="'+t.linux.href+'">Linux</a>');
+      html += '<div class="other"><div class="other-name"><b>'+EDITIONS[v].name+'</b> <span>— '+EDITIONS[v].desc+'</span></div>'
+            + '<div class="other-links">'+links.join('<span class="sep">·</span>')+'</div></div>';
     });
-  });
+    box.innerHTML = html;
+  }
 
   // Install tabs
   function showInstr(os){
@@ -283,11 +309,6 @@
   }
   document.querySelectorAll(".tab").forEach(function(tb){
     tb.addEventListener("click", function(){ showInstr(tb.getAttribute("data-os")); });
-  });
-
-  // Reflect any ?edition= override in the highlighted card.
-  document.querySelectorAll(".variant").forEach(function(v){
-    v.classList.toggle("active", v.getAttribute("data-variant") === state.variant);
   });
 
   render();
