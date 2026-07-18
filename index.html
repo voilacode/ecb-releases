@@ -100,8 +100,8 @@
   </header>
 
   <div class="notice" id="preview-notice">
-    ⚠️ <b>Preview build.</b> The current downloads are an unsigned test release for macOS only.
-    Windows &amp; Linux and signed installers are on the way. Not for live high-stakes exams yet.
+    ⚠️ <b>Preview build.</b> These are unsigned test installers for <b>macOS</b> and <b>Windows</b>.
+    Linux and signed installers are on the way. Not for live high-stakes exams yet.
   </div>
 
   <!-- STEP 1 — choose edition -->
@@ -184,13 +184,13 @@
   var BASE = "https://github.com/voilacode/ecb-releases/releases/download/v" + VERSION;
 
   // Which platforms actually have assets. Flip to true once built + uploaded.
-  var AVAIL = { macArm:true, macX64:true, win:false, linux:false };
+  var AVAIL = { macArm:true, macX64:true, win:true, linux:false };
 
   // Human sizes are optional; shown when known.
   var SIZES = {
-    pro:   { macArm:"~1.1 GB", macX64:"~1.1 GB" },
-    voice: { macArm:"~300 MB", macX64:"~316 MB" },
-    lite:  { macArm:"~134 MB", macX64:"~140 MB" }
+    pro:   { macArm:"~1.1 GB", macX64:"~1.1 GB", win:"~690 MB" },
+    voice: { macArm:"~300 MB", macX64:"~316 MB", win:"~184 MB" },
+    lite:  { macArm:"~134 MB", macX64:"~140 MB", win:"~126 MB" }
   };
 
   function url(variant, arch, ext){ return BASE + "/ECB-" + variant + "-" + VERSION + "-" + arch + "." + ext; }
@@ -200,7 +200,7 @@
     return {
       macArm: { label:"Download for Mac (Apple Silicon)", href:url(variant,"arm64","dmg"), size:(SIZES[variant]||{}).macArm, ok:AVAIL.macArm, os:"mac" },
       macX64: { label:"Download for Mac (Intel)",         href:url(variant,"x64","dmg"),   size:(SIZES[variant]||{}).macX64, ok:AVAIL.macX64, os:"mac" },
-      win:    { label:"Download for Windows",             href:url(variant,"x64","exe"),   size:null, ok:AVAIL.win, os:"win" },
+      win:    { label:"Download for Windows",             href:url(variant,"x64","exe"),   size:(SIZES[variant]||{}).win, ok:AVAIL.win, os:"win" },
       linux:  { label:"Download for Linux (AppImage)",    href:url(variant,"x86_64","AppImage"), size:null, ok:AVAIL.linux, os:"linux" }
     };
   }
